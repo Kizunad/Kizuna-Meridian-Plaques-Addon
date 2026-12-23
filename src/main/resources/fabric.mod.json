@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "meridian_plaques",
+  "version": "${version}",
+  "name": "经脉 - 匾联碑刻",
+  "contact": {
+    "homepage": "https://github.com/Kizunad/Kizuna-Meridian-Plaques-Addon",
+    "sources": "https://github.com/Kizunad/Kizuna-Meridian-Plaques-Addon",
+    "issues": "https://github.com/Kizunad/Kizuna-Meridian-Plaques-Addon/issues"
+  },
+  "description": "Plaques and boards you can write on in several calligraphy fonts.\n能写大字的匾和木牌，字体、字色、排向可选。",
+  "authors": [
+    "Kizunad"
+  ],
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "icon": "assets/meridian_plaques/icon.png",
+  "environment": "*",
+  "depends": {
+    "java": ">=25",
+    "minecraft": "26.2",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*"
+  },
+  "entrypoints": {
+    "main": [
+      "dev.kizuna.meridian.plaques.PlaquesMod"
+    ],
+    "client": [
+      "dev.kizuna.meridian.plaques.client.PlaquesClient"
+    ]
+  }
+}

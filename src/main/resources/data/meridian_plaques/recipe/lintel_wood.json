@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:planks",
+    "G": "minecraft:iron_nugget",
+    "D": "minecraft:black_dye"
+  },
+  "pattern": [
+    "###",
+    "GDG"
+  ],
+  "result": {
+    "id": "meridian_plaques:lintel_wood",
+    "count": 1
+  }
+}

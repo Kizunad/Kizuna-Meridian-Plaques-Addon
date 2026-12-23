@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:planks",
+    "G": "minecraft:iron_nugget",
+    "D": "minecraft:black_dye"
+  },
+  "pattern": [
+    "#G",
+    "#D",
+    "#G"
+  ],
+  "result": {
+    "id": "meridian_plaques:hanging_wood",
+    "count": 1
+  }
+}

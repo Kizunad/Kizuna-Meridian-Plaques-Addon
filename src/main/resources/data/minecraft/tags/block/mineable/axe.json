@@ -1,0 +1,12 @@
+{
+  "values": [
+    "meridian_plaques:lintel_black",
+    "meridian_plaques:lintel_red",
+    "meridian_plaques:lintel_wood",
+    "meridian_plaques:hanging_black",
+    "meridian_plaques:hanging_red",
+    "meridian_plaques:hanging_wood",
+    "meridian_plaques:board_standing",
+    "meridian_plaques:board_wall"
+  ]
+}

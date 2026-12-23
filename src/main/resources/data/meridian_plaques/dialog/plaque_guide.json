@@ -1,0 +1,159 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "translate": "guide.meridian_plaques.title"
+  },
+  "body": [
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:lintel_black"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.lintel_black",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.lintel_black.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:lintel_red"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.lintel_red",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.lintel_red.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:lintel_wood"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.lintel_wood",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.lintel_wood.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:hanging_black"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.hanging_black",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.hanging_black.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:hanging_red"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.hanging_red",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.hanging_red.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:hanging_wood"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.hanging_wood",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.hanging_wood.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:board"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.board",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.board.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_plaques.usage"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_plaques.size"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_plaques.keep"
+      }
+    }
+  ]
+}

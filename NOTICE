@@ -1,0 +1,37 @@
+Required Notice: Copyright 2026 Kizunad
+
+Kizuna Meridian Plaques Addon is licensed under PolyForm Noncommercial 1.0.0.
+The bundled fonts are NOT covered by that license. Each one stays under the SIL Open Font License 1.1.
+
+所带字体都是裁成常用字的子集（改动版），已改名，各按 SIL Open Font License 1.1 分发，
+许可证原文在 assets/meridian_plaques/font_licenses/。
+
+plaque_fonts/kai.ttf "Kizuna Plaque Kai"
+  源字体：Ma Shan Zheng 马善政楷书
+  作者：The Ma Shan Zheng Project Authors, Copyright 2018
+  出处：https://github.com/googlefonts/mashanzheng （取自 google/fonts ofl/mashanzheng）
+  许可证：SIL OFL 1.1，mashanzheng-OFL.txt
+
+plaque_fonts/xing.ttf "Kizuna Plaque Xing"
+  源字体：Zhi Mang Xing 志莽行书
+  作者：The Zhi Mang Xing Project Authors, Copyright 2018
+  出处：https://github.com/googlefonts/zhimangxing （取自 google/fonts ofl/zhimangxing）
+  许可证：SIL OFL 1.1，zhimangxing-OFL.txt
+
+plaque_fonts/cao.ttf "Kizuna Plaque Cao"
+  源字体：Liu Jian Mao Cao 刘建毛草
+  作者：The Liu Jian Mao Cao Project Authors, Copyright 2018
+  出处：https://www.github.com/googlefonts/liujianmaocao （取自 google/fonts ofl/liujianmaocao）
+  许可证：SIL OFL 1.1，liujianmaocao-OFL.txt
+
+plaque_fonts/small.ttf "Kizuna Plaque Small"
+  源字体：LXGW WenKai Medium v1.530 霞鹜文楷
+  作者：LXGW, Copyright 2021-2026；The Klee Project Authors, Copyright 2020
+  出处：https://github.com/lxgw/LxgwWenKai
+  许可证：SIL OFL 1.1，lxgwwenkai-OFL.txt
+
+plaque_fonts/hei.otf "Kizuna Plaque Hei"
+  源字体：Noto Sans CJK SC Bold
+  作者：Google Corporation, Copyright 2010-2012
+  出处：https://github.com/notofonts/noto-cjk （取自 Debian fonts-noto-cjk）
+  许可证：SIL OFL 1.1，notosanscjk-OFL.txt
