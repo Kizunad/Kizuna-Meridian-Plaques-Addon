@@ -7,6 +7,13 @@
     "meridian_plaques:hanging_red",
     "meridian_plaques:hanging_wood",
     "meridian_plaques:board_standing",
-    "meridian_plaques:board_wall"
+    "meridian_plaques:board_wall",
+    "meridian_plaques:couplet_black",
+    "meridian_plaques:couplet_red",
+    "meridian_plaques:couplet_wood",
+    "meridian_plaques:banner_white",
+    "meridian_plaques:banner_blue",
+    "meridian_plaques:banner_red",
+    "meridian_plaques:gate_plaque"
   ]
 }

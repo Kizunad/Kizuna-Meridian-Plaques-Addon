@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:planks",
+    "B": "minecraft:blue_dye",
+    "R": "minecraft:red_dye",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "#R#",
+    "BGB",
+    "#R#"
+  ],
+  "result": {
+    "id": "meridian_plaques:gate_plaque",
+    "count": 1
+  }
+}

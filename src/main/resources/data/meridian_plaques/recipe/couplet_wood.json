@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:planks",
+    "D": "minecraft:black_dye",
+    "G": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "#G#",
+    "#D#",
+    "# #"
+  ],
+  "result": {
+    "id": "meridian_plaques:couplet_wood",
+    "count": 2
+  }
+}

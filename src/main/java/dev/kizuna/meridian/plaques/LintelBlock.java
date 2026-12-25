@@ -112,12 +112,12 @@ public final class LintelBlock extends PlaqueBlock {
     }
 
     @Override
-    protected Map<PlaquePart, Direction> extras(BlockState state) {
+    protected Map<PlaquePart, Step> extras(BlockState state) {
         if (size(state) < SPLIT_FROM) {
             return Map.of();
         }
         Direction left = viewerLeft(state);
-        return Map.of(PlaquePart.LEFT, left, PlaquePart.RIGHT, left.getOpposite());
+        return Map.of(PlaquePart.LEFT, new Step(left, 1), PlaquePart.RIGHT, new Step(left.getOpposite(), 1));
     }
 
     @Override
@@ -128,7 +128,7 @@ public final class LintelBlock extends PlaqueBlock {
     }
 
     @Override
-    protected VoxelShape northShape() {
+    protected VoxelShape northShape(BlockState state) {
         return SHAPE;
     }
 }

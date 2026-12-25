@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,old=false": {
+      "model": "meridian_plaques:block/banner_white"
+    },
+    "facing=north,old=true": {
+      "model": "meridian_plaques:block/banner_white_old"
+    },
+    "facing=east,old=false": {
+      "model": "meridian_plaques:block/banner_white",
+      "y": 90
+    },
+    "facing=east,old=true": {
+      "model": "meridian_plaques:block/banner_white_old",
+      "y": 90
+    },
+    "facing=south,old=false": {
+      "model": "meridian_plaques:block/banner_white",
+      "y": 180
+    },
+    "facing=south,old=true": {
+      "model": "meridian_plaques:block/banner_white_old",
+      "y": 180
+    },
+    "facing=west,old=false": {
+      "model": "meridian_plaques:block/banner_white",
+      "y": 270
+    },
+    "facing=west,old=true": {
+      "model": "meridian_plaques:block/banner_white_old",
+      "y": 270
+    }
+  }
+}

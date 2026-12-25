@@ -53,6 +53,15 @@ public record InkMask(int width, int height, byte[] coverage) {
         return new InkMask(halfWidth, halfHeight, half);
     }
 
+    /** 墨色加浓：细笔画缩小后只剩淡淡一层，补回来；全黑的不变，空白的仍是空白。 */
+    public InkMask stronger(float gain) {
+        byte[] strong = new byte[coverage.length];
+        for (int index = 0; index < strong.length; index++) {
+            strong[index] = (byte) Math.min(OPAQUE, Math.round((coverage[index] & OPAQUE) * gain));
+        }
+        return new InkMask(width, height, strong);
+    }
+
     public int at(int x, int y) {
         return coverage[Math.min(y, height - 1) * width + Math.min(x, width - 1)] & OPAQUE;
     }

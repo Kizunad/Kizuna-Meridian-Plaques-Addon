@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,old=false,wall=false": {
+      "model": "meridian_plaques:block/lantern_red_hanging"
+    },
+    "facing=north,old=false,wall=true": {
+      "model": "meridian_plaques:block/lantern_red_wall"
+    },
+    "facing=north,old=true,wall=false": {
+      "model": "meridian_plaques:block/lantern_red_hanging_old"
+    },
+    "facing=north,old=true,wall=true": {
+      "model": "meridian_plaques:block/lantern_red_wall_old"
+    },
+    "facing=east,old=false,wall=false": {
+      "model": "meridian_plaques:block/lantern_red_hanging",
+      "y": 90
+    },
+    "facing=east,old=false,wall=true": {
+      "model": "meridian_plaques:block/lantern_red_wall",
+      "y": 90
+    },
+    "facing=east,old=true,wall=false": {
+      "model": "meridian_plaques:block/lantern_red_hanging_old",
+      "y": 90
+    },
+    "facing=east,old=true,wall=true": {
+      "model": "meridian_plaques:block/lantern_red_wall_old",
+      "y": 90
+    },
+    "facing=south,old=false,wall=false": {
+      "model": "meridian_plaques:block/lantern_red_hanging",
+      "y": 180
+    },
+    "facing=south,old=false,wall=true": {
+      "model": "meridian_plaques:block/lantern_red_wall",
+      "y": 180
+    },
+    "facing=south,old=true,wall=false": {
+      "model": "meridian_plaques:block/lantern_red_hanging_old",
+      "y": 180
+    },
+    "facing=south,old=true,wall=true": {
+      "model": "meridian_plaques:block/lantern_red_wall_old",
+      "y": 180
+    },
+    "facing=west,old=false,wall=false": {
+      "model": "meridian_plaques:block/lantern_red_hanging",
+      "y": 270
+    },
+    "facing=west,old=false,wall=true": {
+      "model": "meridian_plaques:block/lantern_red_wall",
+      "y": 270
+    },
+    "facing=west,old=true,wall=false": {
+      "model": "meridian_plaques:block/lantern_red_hanging_old",
+      "y": 270
+    },
+    "facing=west,old=true,wall=true": {
+      "model": "meridian_plaques:block/lantern_red_wall_old",
+      "y": 270
+    }
+  }
+}

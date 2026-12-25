@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "minecraft:stone",
+    "A": "minecraft:polished_andesite",
+    "D": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "SDS",
+    "SSS",
+    "AAA"
+  ],
+  "result": {
+    "id": "meridian_plaques:stele",
+    "count": 1
+  }
+}

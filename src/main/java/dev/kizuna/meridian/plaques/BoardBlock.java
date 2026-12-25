@@ -107,7 +107,7 @@ public final class BoardBlock extends PlaqueBlock {
     }
 
     @Override
-    protected Map<PlaquePart, Direction> extras(BlockState state) {
+    protected Map<PlaquePart, Step> extras(BlockState state) {
         return Map.of();
     }
 
@@ -117,7 +117,7 @@ public final class BoardBlock extends PlaqueBlock {
     }
 
     @Override
-    protected VoxelShape northShape() {
+    protected VoxelShape northShape(BlockState state) {
         return standing ? STANDING : WALL;
     }
 }

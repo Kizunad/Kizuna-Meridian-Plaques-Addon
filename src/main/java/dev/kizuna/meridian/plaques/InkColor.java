@@ -14,6 +14,8 @@ public enum InkColor implements StringRepresentable {
     public static final Codec<InkColor> CODEC = StringRepresentable.fromEnum(InkColor::values);
     private static final float WEATHERED = 0.78F;
     private static final int CHANNEL = 0xFF;
+    private static final int CINNABAR = 0x8E4236;
+    private static final int OLD_CINNABAR = 0x7A483E;
 
     private final String name;
     private final int rgb;
@@ -32,6 +34,11 @@ public enum InkColor implements StringRepresentable {
         int green = Math.round((rgb >> 8 & CHANNEL) * WEATHERED);
         int blue = Math.round((rgb & CHANNEL) * WEATHERED);
         return red << 16 | green << 8 | blue;
+    }
+
+    /** 描在石头上：朱砂褪了，没有漆面上那么艳；别的颜色照旧。 */
+    public int onStone(boolean old) {
+        return this == VERMILION ? old ? OLD_CINNABAR : CINNABAR : rgb(old);
     }
 
     public String translationKey() {

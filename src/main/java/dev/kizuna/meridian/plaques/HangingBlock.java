@@ -104,8 +104,8 @@ public final class HangingBlock extends PlaqueBlock {
     }
 
     @Override
-    protected Map<PlaquePart, Direction> extras(BlockState state) {
-        return size(state) < SPLIT_FROM ? Map.of() : Map.of(PlaquePart.TOP, Direction.UP);
+    protected Map<PlaquePart, Step> extras(BlockState state) {
+        return size(state) < SPLIT_FROM ? Map.of() : Map.of(PlaquePart.TOP, new Step(Direction.UP, 1));
     }
 
     @Override
@@ -114,7 +114,7 @@ public final class HangingBlock extends PlaqueBlock {
     }
 
     @Override
-    protected VoxelShape northShape() {
+    protected VoxelShape northShape(BlockState state) {
         return SHAPE;
     }
 }

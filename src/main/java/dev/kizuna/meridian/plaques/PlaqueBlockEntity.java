@@ -45,7 +45,7 @@ public final class PlaqueBlockEntity extends BlockEntity {
     }
 
     public void write(Inscription value) {
-        inscription = value.limitedTo(plaque().maxCharacters(), plaque().canSign());
+        inscription = plaque().fit(value);
         changed();
     }
 
@@ -92,7 +92,7 @@ public final class PlaqueBlockEntity extends BlockEntity {
         super.applyImplicitComponents(components);
         Inscription written = components.get(PlaquesMod.INSCRIPTION);
         if (written != null) {
-            inscription = written.limitedTo(plaque().maxCharacters(), plaque().canSign());
+            inscription = plaque().fit(written);
         }
     }
 

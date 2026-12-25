@@ -89,6 +89,7 @@ loom {
             runDir providers.gradleProperty('clienttestRunDir').getOrElse('build/clienttest')
             vmArg '-Dfabric.client.gametest'
             vmArg '-Dfabric.client.gametest.modid=meridian_plaques_clienttest'
+            vmArg "-Dplaques.brief=${providers.gradleProperty('plaquesBrief').isPresent()}"
             programArgs '--width', '1280', '--height', '720'
         }
     }

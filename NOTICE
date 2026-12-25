@@ -32,6 +32,6 @@ plaque_fonts/small.ttf "Kizuna Plaque Small"
 
 plaque_fonts/hei.otf "Kizuna Plaque Hei"
   源字体：Noto Sans CJK SC Bold
-  作者：Google Corporation, Copyright 2010-2012
-  出处：https://github.com/notofonts/noto-cjk （取自 Debian fonts-noto-cjk）
+  作者：© 2014-2021 Adobe (http://www.adobe.com/)；设计 Ryoko NISHIZUKA 西塚涼子 等
+  出处：https://github.com/notofonts/noto-cjk （字体文件取自 Debian fonts-noto-cjk，版本 2.004；许可证取自上游 Sans/LICENSE）
   许可证：SIL OFL 1.1，notosanscjk-OFL.txt

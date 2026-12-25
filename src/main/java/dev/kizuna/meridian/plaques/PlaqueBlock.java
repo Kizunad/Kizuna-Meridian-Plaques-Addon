@@ -1,9 +1,12 @@
 package dev.kizuna.meridian.plaques;
 
+import dev.kizuna.meridian.plaques.text.TextFlow;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -28,6 +31,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -41,6 +45,7 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
     private static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     private final InkColor ink;
+    private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
 
     protected PlaqueBlock(InkColor ink, Properties properties) {
         super(properties);
@@ -61,6 +66,25 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
     /** 竖着写。 */
     public abstract boolean column();
 
+    public TextFlow flow() {
+        return column() ? TextFlow.COLUMN : TextFlow.ROW;
+    }
+
+    /** 大字之外还能刻一篇小字。 */
+    public boolean canEngrave() {
+        return false;
+    }
+
+    /** 这种颜色写在这种料子上是什么样。 */
+    public int rgb(InkColor color, boolean old) {
+        return color.rgb(old);
+    }
+
+    /** 按这种匾能写多少截短。 */
+    public final Inscription fit(Inscription wanted) {
+        return wanted.limitedTo(maxCharacters(), canSign(), canEngrave());
+    }
+
     public abstract ReadingDirection defaultDirection();
 
     /** 模型和写字的面用的名字，对应 text_faces.json。 */
@@ -70,13 +94,29 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
 
     protected abstract BlockState withPart(BlockState state, PlaquePart part);
 
-    /** MID 以外的几格，和从 MID 过去的方向。 */
-    protected abstract Map<PlaquePart, Direction> extras(BlockState state);
+    /** 从 MID 走到这一格要挪多少。 */
+    protected record Step(Vec3i offset) {
+        Step(Direction out, int distance) {
+            this(Vec3i.ZERO.relative(out, distance));
+        }
+
+        /** 再往上一格。 */
+        Step up() {
+            return new Step(offset.above());
+        }
+
+        BlockPos from(BlockPos main) {
+            return main.offset(offset);
+        }
+    }
+
+    /** MID 以外的几格在哪儿。每一格都要挨着另一格，散不开。 */
+    protected abstract Map<PlaquePart, Step> extras(BlockState state);
 
     /** 不占格子、但画出去要留空的地方。 */
     protected abstract List<BlockPos> overhang(BlockState state, BlockPos main);
 
-    protected abstract VoxelShape northShape();
+    protected abstract VoxelShape northShape(BlockState state);
 
     public final InkColor ink() {
         return ink;
@@ -92,16 +132,29 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
 
     /** 任一格 → MID 那格。 */
     public final BlockPos mainPos(BlockState state, BlockPos pos) {
-        Direction toMain = towardMain(state);
-        return toMain == null ? pos : pos.relative(toMain);
+        Step step = step(state);
+        return step == null ? pos : pos.subtract(step.offset);
     }
 
-    private Direction towardMain(BlockState state) {
-        if (isMain(state)) {
-            return null;
+    /** 这一格从 MID 怎么走过来；MID 自己是 null。 */
+    private Step step(BlockState state) {
+        return isMain(state) ? null : extras(withPart(state, PlaquePart.MID)).get(part(state));
+    }
+
+    /** 这一侧紧挨着的该是同一块匾的哪一格；那一侧到头了是 null。 */
+    private BlockState expected(BlockState state, Direction side) {
+        BlockState main = withPart(state, PlaquePart.MID);
+        Step own = step(state);
+        Vec3i there = (own == null ? Vec3i.ZERO : own.offset).relative(side);
+        if (there.equals(Vec3i.ZERO)) {
+            return main;
         }
-        Direction out = extras(withPart(state, PlaquePart.MID)).get(part(state));
-        return out == null ? null : out.getOpposite();
+        for (var extra : extras(main).entrySet()) {
+            if (extra.getValue().offset.equals(there)) {
+                return withPart(state, extra.getKey());
+            }
+        }
+        return null;
     }
 
     /** 看匾的人的左手边。 */
@@ -116,8 +169,8 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
                 || holds(level, main.above(), Direction.DOWN)) {
             return true;
         }
-        for (Direction out : extras(state).values()) {
-            if (holds(level, main.relative(out).relative(back), back.getOpposite())) {
+        for (Step step : extras(state).values()) {
+            if (holds(level, step.from(main).relative(back), back.getOpposite())) {
                 return true;
             }
         }
@@ -130,8 +183,8 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
 
     /** 这个尺寸在这里放不放得下。自己已经占着的格子不算挡。 */
     public final boolean hasRoom(LevelReader level, BlockPos main, BlockState state) {
-        for (Direction out : extras(state).values()) {
-            BlockPos pos = main.relative(out);
+        for (Step step : extras(state).values()) {
+            BlockPos pos = step.from(main);
             if (level.isOutsideBuildHeight(pos)
                     || !level.getBlockState(pos).canBeReplaced() && !belongsTo(level, pos, main)) {
                 return false;
@@ -159,7 +212,7 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
             return false;
         }
         for (var extra : extras(current).entrySet()) {
-            BlockPos pos = main.relative(extra.getValue());
+            BlockPos pos = extra.getValue().from(main);
             if (belongsTo(level, pos, main) && !extras(wanted).containsKey(extra.getKey())) {
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIET);
             }
@@ -171,7 +224,7 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
 
     /** 补齐 MID 以外的几格。 */
     public final void placeExtras(net.minecraft.world.level.LevelAccessor level, BlockPos main, BlockState state) {
-        extras(state).forEach((part, out) -> level.setBlock(main.relative(out), withPart(state, part), QUIET));
+        extras(state).forEach((part, step) -> level.setBlock(step.from(main), withPart(state, part), QUIET));
     }
 
     @Override
@@ -207,27 +260,20 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
 
     /**
      * 只看变动的那一侧：建筑一格一格落的时候别的格还没到，不能当成缺了。
-     * 任一格没了，MID 跟着掉，其余的再跟着 MID 掉；掉落表只有 MID 出东西，所以只掉一块匾。
+     * 任一格没了，挨着的跟着掉，一格传一格到头；掉落表只有 MID 出东西，所以只掉一块匾。
      */
     @Override
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
             Direction side, BlockPos sidePos, BlockState sideState, RandomSource random) {
-        if (isMain(state)) {
-            for (var extra : extras(state).entrySet()) {
-                if (extra.getValue() == side && sideState != withPart(state, extra.getKey())) {
-                    return Blocks.AIR.defaultBlockState();
-                }
-            }
-            return canSurvive(state, level, pos) ? state : Blocks.AIR.defaultBlockState();
-        }
-        return side == towardMain(state) && sideState != withPart(state, PlaquePart.MID)
+        BlockState expected = expected(state, side);
+        return expected != null && sideState != expected || !canSurvive(state, level, pos)
                 ? Blocks.AIR.defaultBlockState() : state;
     }
 
     /** 创造模式敲边上那格：先悄悄拿掉 MID，免得它跟着掉出一块匾。 */
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide() && player.preventsBlockDrops() && towardMain(state) != null) {
+        if (!level.isClientSide() && player.preventsBlockDrops() && step(state) != null) {
             BlockPos main = mainPos(state, pos);
             BlockState there = level.getBlockState(main);
             if (there == withPart(state, PlaquePart.MID)) {
@@ -250,16 +296,7 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shapes().get(state.getValue(FACING));
-    }
-
-    private Map<Direction, VoxelShape> shapes;
-
-    private Map<Direction, VoxelShape> shapes() {
-        if (shapes == null) {
-            shapes = net.minecraft.world.phys.shapes.Shapes.rotateHorizontal(northShape());
-        }
-        return shapes;
+        return shapes.computeIfAbsent(state, each -> Shapes.rotateHorizontal(northShape(each)).get(each.getValue(FACING)));
     }
 
     @Override
@@ -277,6 +314,8 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
         return switch (part(state)) {
             case LEFT -> withPart(turned, PlaquePart.RIGHT);
             case RIGHT -> withPart(turned, PlaquePart.LEFT);
+            case TOP_LEFT -> withPart(turned, PlaquePart.TOP_RIGHT);
+            case TOP_RIGHT -> withPart(turned, PlaquePart.TOP_LEFT);
             default -> turned;
         };
     }

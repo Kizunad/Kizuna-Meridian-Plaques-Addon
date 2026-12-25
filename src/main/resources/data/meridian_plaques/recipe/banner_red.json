@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "/": "minecraft:stick",
+    "W": "minecraft:red_wool",
+    "D": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "///",
+    "/WD",
+    " W "
+  ],
+  "result": {
+    "id": "meridian_plaques:banner_red",
+    "count": 1
+  }
+}

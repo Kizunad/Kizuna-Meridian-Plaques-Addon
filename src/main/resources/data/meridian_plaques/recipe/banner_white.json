@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "/": "minecraft:stick",
+    "W": "minecraft:white_wool",
+    "D": "minecraft:red_dye"
+  },
+  "pattern": [
+    "///",
+    "/WD",
+    " W "
+  ],
+  "result": {
+    "id": "meridian_plaques:banner_white",
+    "count": 1
+  }
+}

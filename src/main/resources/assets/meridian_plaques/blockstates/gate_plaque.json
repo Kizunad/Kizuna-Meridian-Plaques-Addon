@@ -1,0 +1,364 @@
+{
+  "variants": {
+    "facing=north,old=false,part=mid,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_mid"
+    },
+    "facing=north,old=false,part=left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_left"
+    },
+    "facing=north,old=false,part=right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_right"
+    },
+    "facing=north,old=false,part=up1,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_up1"
+    },
+    "facing=north,old=false,part=top_left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_top_left"
+    },
+    "facing=north,old=false,part=top_right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_top_right"
+    },
+    "facing=north,old=false,part=mid,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_mid"
+    },
+    "facing=north,old=false,part=left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_left"
+    },
+    "facing=north,old=false,part=right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_right"
+    },
+    "facing=north,old=false,part=up1,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_up1"
+    },
+    "facing=north,old=false,part=top_left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_top_left"
+    },
+    "facing=north,old=false,part=top_right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_top_right"
+    },
+    "facing=north,old=true,part=mid,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_mid"
+    },
+    "facing=north,old=true,part=left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_left"
+    },
+    "facing=north,old=true,part=right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_right"
+    },
+    "facing=north,old=true,part=up1,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_up1"
+    },
+    "facing=north,old=true,part=top_left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_top_left"
+    },
+    "facing=north,old=true,part=top_right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_top_right"
+    },
+    "facing=north,old=true,part=mid,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_mid"
+    },
+    "facing=north,old=true,part=left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_left"
+    },
+    "facing=north,old=true,part=right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_right"
+    },
+    "facing=north,old=true,part=up1,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_up1"
+    },
+    "facing=north,old=true,part=top_left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_top_left"
+    },
+    "facing=north,old=true,part=top_right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_top_right"
+    },
+    "facing=east,old=false,part=mid,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_mid",
+      "y": 90
+    },
+    "facing=east,old=false,part=left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_left",
+      "y": 90
+    },
+    "facing=east,old=false,part=right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_right",
+      "y": 90
+    },
+    "facing=east,old=false,part=up1,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_up1",
+      "y": 90
+    },
+    "facing=east,old=false,part=top_left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_top_left",
+      "y": 90
+    },
+    "facing=east,old=false,part=top_right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_top_right",
+      "y": 90
+    },
+    "facing=east,old=false,part=mid,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_mid",
+      "y": 90
+    },
+    "facing=east,old=false,part=left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_left",
+      "y": 90
+    },
+    "facing=east,old=false,part=right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_right",
+      "y": 90
+    },
+    "facing=east,old=false,part=up1,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_up1",
+      "y": 90
+    },
+    "facing=east,old=false,part=top_left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_top_left",
+      "y": 90
+    },
+    "facing=east,old=false,part=top_right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_top_right",
+      "y": 90
+    },
+    "facing=east,old=true,part=mid,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_mid",
+      "y": 90
+    },
+    "facing=east,old=true,part=left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_left",
+      "y": 90
+    },
+    "facing=east,old=true,part=right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_right",
+      "y": 90
+    },
+    "facing=east,old=true,part=up1,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_up1",
+      "y": 90
+    },
+    "facing=east,old=true,part=top_left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_top_left",
+      "y": 90
+    },
+    "facing=east,old=true,part=top_right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_top_right",
+      "y": 90
+    },
+    "facing=east,old=true,part=mid,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_mid",
+      "y": 90
+    },
+    "facing=east,old=true,part=left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_left",
+      "y": 90
+    },
+    "facing=east,old=true,part=right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_right",
+      "y": 90
+    },
+    "facing=east,old=true,part=up1,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_up1",
+      "y": 90
+    },
+    "facing=east,old=true,part=top_left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_top_left",
+      "y": 90
+    },
+    "facing=east,old=true,part=top_right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_top_right",
+      "y": 90
+    },
+    "facing=south,old=false,part=mid,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_mid",
+      "y": 180
+    },
+    "facing=south,old=false,part=left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_left",
+      "y": 180
+    },
+    "facing=south,old=false,part=right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_right",
+      "y": 180
+    },
+    "facing=south,old=false,part=up1,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_up1",
+      "y": 180
+    },
+    "facing=south,old=false,part=top_left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_top_left",
+      "y": 180
+    },
+    "facing=south,old=false,part=top_right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_top_right",
+      "y": 180
+    },
+    "facing=south,old=false,part=mid,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_mid",
+      "y": 180
+    },
+    "facing=south,old=false,part=left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_left",
+      "y": 180
+    },
+    "facing=south,old=false,part=right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_right",
+      "y": 180
+    },
+    "facing=south,old=false,part=up1,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_up1",
+      "y": 180
+    },
+    "facing=south,old=false,part=top_left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_top_left",
+      "y": 180
+    },
+    "facing=south,old=false,part=top_right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_top_right",
+      "y": 180
+    },
+    "facing=south,old=true,part=mid,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_mid",
+      "y": 180
+    },
+    "facing=south,old=true,part=left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_left",
+      "y": 180
+    },
+    "facing=south,old=true,part=right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_right",
+      "y": 180
+    },
+    "facing=south,old=true,part=up1,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_up1",
+      "y": 180
+    },
+    "facing=south,old=true,part=top_left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_top_left",
+      "y": 180
+    },
+    "facing=south,old=true,part=top_right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_top_right",
+      "y": 180
+    },
+    "facing=south,old=true,part=mid,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_mid",
+      "y": 180
+    },
+    "facing=south,old=true,part=left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_left",
+      "y": 180
+    },
+    "facing=south,old=true,part=right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_right",
+      "y": 180
+    },
+    "facing=south,old=true,part=up1,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_up1",
+      "y": 180
+    },
+    "facing=south,old=true,part=top_left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_top_left",
+      "y": 180
+    },
+    "facing=south,old=true,part=top_right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_top_right",
+      "y": 180
+    },
+    "facing=west,old=false,part=mid,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_mid",
+      "y": 270
+    },
+    "facing=west,old=false,part=left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_left",
+      "y": 270
+    },
+    "facing=west,old=false,part=right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_right",
+      "y": 270
+    },
+    "facing=west,old=false,part=up1,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_up1",
+      "y": 270
+    },
+    "facing=west,old=false,part=top_left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_top_left",
+      "y": 270
+    },
+    "facing=west,old=false,part=top_right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_top_right",
+      "y": 270
+    },
+    "facing=west,old=false,part=mid,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_mid",
+      "y": 270
+    },
+    "facing=west,old=false,part=left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_left",
+      "y": 270
+    },
+    "facing=west,old=false,part=right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_right",
+      "y": 270
+    },
+    "facing=west,old=false,part=up1,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_up1",
+      "y": 270
+    },
+    "facing=west,old=false,part=top_left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_top_left",
+      "y": 270
+    },
+    "facing=west,old=false,part=top_right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_top_right",
+      "y": 270
+    },
+    "facing=west,old=true,part=mid,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_mid",
+      "y": 270
+    },
+    "facing=west,old=true,part=left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_left",
+      "y": 270
+    },
+    "facing=west,old=true,part=right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_right",
+      "y": 270
+    },
+    "facing=west,old=true,part=up1,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_up1",
+      "y": 270
+    },
+    "facing=west,old=true,part=top_left,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_top_left",
+      "y": 270
+    },
+    "facing=west,old=true,part=top_right,width=3": {
+      "model": "meridian_plaques:block/gate_plaque_3_old_top_right",
+      "y": 270
+    },
+    "facing=west,old=true,part=mid,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_mid",
+      "y": 270
+    },
+    "facing=west,old=true,part=left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_left",
+      "y": 270
+    },
+    "facing=west,old=true,part=right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_right",
+      "y": 270
+    },
+    "facing=west,old=true,part=up1,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_up1",
+      "y": 270
+    },
+    "facing=west,old=true,part=top_left,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_top_left",
+      "y": 270
+    },
+    "facing=west,old=true,part=top_right,width=5": {
+      "model": "meridian_plaques:block/gate_plaque_5_old_top_right",
+      "y": 270
+    }
+  }
+}

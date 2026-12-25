@@ -2,6 +2,7 @@ package dev.kizuna.meridian.plaques;
 
 import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
+import com.mojang.serialization.JsonOps;
 import dev.kizuna.meridian.technique.fabric.testing.RecordingConnection;
 import dev.kizuna.meridian.technique.fabric.testing.TestPlayers;
 import java.io.IOException;
@@ -10,6 +11,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.IntStream;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,6 +32,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -86,14 +89,19 @@ public final class PlaqueGameTest {
     @GameTest(maxTicks = 100)
     public void breakingAnyPartTakesTheWholePlaqueAndDropsOne(GameTestHelper test) {
         ServerPlayer player = visitor(test);
-        for (var each : List.of(PlaquesMod.block("lintel_red"), PlaquesMod.block("hanging_black"))) {
+        for (var each : List.of(PlaquesMod.block("lintel_red"), PlaquesMod.block("hanging_black"),
+                PlaquesMod.block("couplet_black"), PlaquesMod.block("stele"), PlaquesMod.block("gate_plaque"))) {
             BlockState state = each.withSize(each.defaultBlockState(), each.sizes().getLast());
             List<BlockPos> parts = each instanceof LintelBlock
-                    ? List.of(MAIN, MAIN.east(), MAIN.west()) : List.of(MAIN, MAIN.above());
+                    ? List.of(MAIN, MAIN.east(), MAIN.west())
+                    : each instanceof GatePlaqueBlock ? List.of(MAIN, MAIN.east(), MAIN.west(), MAIN.above(),
+                            MAIN.above().east(), MAIN.above().west())
+                    : IntStream.range(0, each instanceof HangingBlock ? 2 : each.size(state)).mapToObj(MAIN::above).toList();
             for (GameType mode : List.of(GameType.SURVIVAL, GameType.CREATIVE)) {
                 player.setGameMode(mode);
                 for (BlockPos hit : parts) {
                     wall(test);
+                    test.setBlock(MAIN.below(), Blocks.STONE);
                     hang(test, state, INN);
                     for (BlockPos part : parts) {
                         test.assertBlockPresent(each, part);
@@ -208,6 +216,9 @@ public final class PlaqueGameTest {
         BlockState right = mid.setValue(LintelBlock.PART, PlaquePart.RIGHT);
         for (var order : List.of(List.of(0, 1, 2), List.of(1, 2, 0), List.of(2, 0, 1))) {
             wall(test);
+            for (BlockPos part : List.of(MAIN, MAIN.east(), MAIN.west())) {
+                test.setBlock(part, Blocks.AIR);
+            }
             for (int step : order) {
                 test.setBlock(step == 0 ? MAIN : step == 1 ? MAIN.east() : MAIN.west(),
                         step == 0 ? mid : step == 1 ? left : right);
@@ -221,6 +232,10 @@ public final class PlaqueGameTest {
         }
         BlockState mirrored = left.mirror(Mirror.FRONT_BACK);
         test.assertTrue(mirrored.getValue(LintelBlock.PART) == PlaquePart.RIGHT, "镜像后左右没对调");
+        BlockState corner = PlaquesMod.block("gate_plaque").defaultBlockState()
+                .setValue(GatePlaqueBlock.PART, PlaquePart.TOP_LEFT);
+        test.assertTrue(corner.mirror(Mirror.FRONT_BACK).getValue(GatePlaqueBlock.PART) == PlaquePart.TOP_RIGHT,
+                "斗匾镜像后上排左右没对调");
         test.succeed();
     }
 
@@ -245,6 +260,83 @@ public final class PlaqueGameTest {
         }
         test.assertTrue(test.getLevel().registryAccess().lookupOrThrow(Registries.DIALOG)
                 .get(PlaquesMod.id("plaque_guide")).isPresent(), "图鉴没有登记");
+        test.succeed();
+    }
+
+    /** 五种新的各放一次：该有墙的要墙，该有地的要地，酒旗下面要空一格。 */
+    @GameTest
+    public void eachKindStandsOnlyOnItsOwnSupport(GameTestHelper test) {
+        wall(test);
+        BlockPos ground = MAIN.below();
+        for (String name : List.of("couplet_red", "banner_blue", "lantern_white")) {
+            PlaqueBlock block = PlaquesMod.block(name);
+            BlockState state = block.defaultBlockState();
+            if (state.hasProperty(LanternSignBlock.WALL)) {
+                state = state.setValue(LanternSignBlock.WALL, true);
+            }
+            BlockPos at = test.absolutePos(MAIN);
+            test.assertTrue(state.canSurvive(test.getLevel(), at), name + " 靠墙挂不上");
+            test.assertFalse(state.canSurvive(test.getLevel(), at.north()), name + " 悬空也挂得上");
+        }
+        BlockState hung = PlaquesMod.block("lantern_red").defaultBlockState();
+        test.assertFalse(hung.canSurvive(test.getLevel(), test.absolutePos(MAIN)), "头顶没东西也吊得住");
+        test.setBlock(MAIN.above(), Blocks.OAK_FENCE);
+        test.assertTrue(hung.canSurvive(test.getLevel(), test.absolutePos(MAIN)), "栅栏下吊不住");
+        test.setBlock(MAIN.above(), Blocks.AIR);
+        for (String name : List.of("stele", "milestone")) {
+            BlockState state = PlaquesMod.block(name).defaultBlockState();
+            test.setBlock(ground, Blocks.AIR);
+            test.assertFalse(state.canSurvive(test.getLevel(), test.absolutePos(MAIN)), name + " 不落地也立得住");
+            test.setBlock(ground, Blocks.STONE);
+            test.assertTrue(state.canSurvive(test.getLevel(), test.absolutePos(MAIN)), name + " 落地立不住");
+            test.assertFalse(state.getCollisionShape(test.getLevel(), test.absolutePos(MAIN)).isEmpty(), name + " 不挡人");
+        }
+        PlaqueBlock flag = PlaquesMod.block("banner_red");
+        test.assertFalse(flag.hasRoom(test.getLevel(), test.absolutePos(MAIN), flag.defaultBlockState()), "旗布穿进石头里了");
+        test.succeed();
+    }
+
+    /** 碑文只有石碑留得住，存读不丢；换成三格高字还在。 */
+    @GameTest
+    public void steleKeepsItsBody(GameTestHelper test) {
+        ServerPlayer player = visitor(test);
+        test.setBlock(MAIN.below(), Blocks.STONE);
+        BlockPos pos = test.absolutePos(MAIN);
+        var words = INN.withText("忠义千秋").withSignature("").withBody("昔镖师七人\n护粮至此");
+        hang(test, PlaquesMod.block("stele").defaultBlockState(), words);
+        PlaqueNetworking.handle(player, new PlaqueNetworking.Write(pos, words, 3, true));
+        test.assertBlockProperty(MAIN.above(2), SteleBlock.PART, PlaquePart.UP2);
+        var registries = test.getLevel().registryAccess();
+        var loaded = BlockEntity.loadStatic(pos, test.getBlockState(MAIN),
+                entity(test).saveWithFullMetadata(registries), registries);
+        test.assertTrue(loaded instanceof PlaqueBlockEntity stele && stele.inscription().equals(words), "碑文丢了");
+        PlaqueNetworking.handle(player, new PlaqueNetworking.Write(pos, words, 2, true));
+        test.assertBlockPresent(Blocks.AIR, MAIN.above(2));
+        wall(test);
+        test.assertTrue(PlaquesMod.block("lintel_red").fit(words).body().isEmpty(), "横匾也留了碑文");
+        leave(player);
+        test.succeed();
+    }
+
+    /** 建筑入口：读 anchors.json 的写法，换掉占位告示牌，跟着模板转，放不下换小一号，写死。 */
+    @GameTest
+    public void templatesPlaceWrittenPlaques(GameTestHelper test) {
+        wall(test);
+        test.setBlock(MAIN, Blocks.OAK_SIGN);
+        test.setBlock(MAIN.east(2), Blocks.STONE);
+        var spec = PlaqueTemplate.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString("""
+                {"kind":"lintel_black","size":5,"text":"清风茶馆","font":"xing","color":"gold","pos":[3,3,4],"facing":"east"}
+                """)).getOrThrow();
+        test.assertTrue(spec.place(test.getLevel(), test.absolutePos(MAIN), Rotation.COUNTERCLOCKWISE_90), "没放上");
+        test.assertBlockProperty(MAIN, PlaqueBlock.FACING, Direction.NORTH);
+        test.assertBlockProperty(MAIN, LintelBlock.WIDTH, 3);
+        var placed = entity(test);
+        test.assertTrue(placed.fixed() && placed.inscription().text().equals("清风茶馆")
+                && placed.inscription().font().equals(PlaquesMod.id("xing")), "字不对：" + placed.inscription());
+        test.setBlock(MAIN, Blocks.AIR);
+        test.setBlock(MAIN.east(), Blocks.STONE);
+        test.assertFalse(spec.place(test.getLevel(), test.absolutePos(MAIN), Rotation.COUNTERCLOCKWISE_90), "挤着也放上了");
+        test.assertBlockPresent(Blocks.AIR, MAIN);
         test.succeed();
     }
 

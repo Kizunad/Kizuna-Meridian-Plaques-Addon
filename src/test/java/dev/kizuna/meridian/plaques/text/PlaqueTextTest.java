@@ -9,6 +9,7 @@ import dev.kizuna.meridian.plaques.Inscription;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 /** 排字、缺字兜底、缩小和收字，都不用开游戏。 */
@@ -107,6 +108,11 @@ class PlaqueTextTest {
         var half = mask.halved();
         assertEquals(WIDTH / 2, half.width());
         assertEquals(total(mask) / 4.0, total(half), total(mask) * 0.005);
+        // 远处加浓：淡的变浓，浓的到顶为止，空白不脏。
+        var strong = new InkMask(3, 1, new byte[] {0, 100, (byte) 200}).stronger(1.5F);
+        assertEquals(0, strong.at(0, 0));
+        assertEquals(150, strong.at(1, 0));
+        assertEquals(0xFF, strong.at(2, 0));
     }
 
     private static double total(InkMask mask) {
@@ -123,5 +129,70 @@ class PlaqueTextTest {
         // 𠮷 占两个 char，按一个字算，不能截成半个。
         assertEquals("𠮷𠮷", Inscription.clean("𠮷𠮷𠮷", 2));
         assertEquals("", Inscription.clean("\u3000\t\uD842", 4));
+    }
+
+    @Test
+    void steleHeadReadsDownThenLeft() {
+        var spots = PlaqueLayout.grid("忠义千秋", 80, 84);
+        assertEquals(60, spots.get(0).x(), 1e-3);
+        assertEquals(21, spots.get(0).y(), 1e-3);
+        assertEquals(63, spots.get(1).y(), 1e-3);
+        assertEquals(20, spots.get(2).x(), 1e-3);
+        assertEquals(1, PlaqueLayout.grid("墓", 80, 84).size());
+    }
+
+    @Test
+    void steleBodyFitsTheFaceAndReadsRightToLeft() {
+        for (String body : List.of("短", "雁门关外三十里有古战场\n昔镖师七人护粮至此遇雪\n丙午年冬月立", "天".repeat(120), "地\n".repeat(10))) {
+            for (int height : new int[] {190, 350}) {
+                var spots = PlaqueLayout.body(body, 127, height);
+                assertEquals(body.codePoints().filter(point -> point != '\n').count(), spots.size());
+                for (var spot : spots) {
+                    float half = spot.cell() / 2 - 1e-2F;
+                    assertTrue(spot.x() >= half && spot.x() <= 127 - half && spot.y() >= half
+                            && spot.y() <= height - half, body + " " + spot);
+                }
+                assertTrue(spots.getFirst().x() >= spots.getLast().x());
+            }
+        }
+        assertTrue(PlaqueLayout.body("", 127, 190).isEmpty());
+    }
+
+    @Test
+    void bodyKeepsColumnsAndDropsTheRest() {
+        var written = Inscription.blank(dev.kizuna.meridian.plaques.InkColor.GOLD,
+                dev.kizuna.meridian.plaques.ReadingDirection.RIGHT_TO_LEFT).withBody(" 甲 乙\n\n丙§\n" + "丁".repeat(200));
+        assertTrue(written.body().startsWith("甲乙\n丙\n丁"), written.body());
+        assertEquals(Inscription.MAX_BODY, written.body().codePoints().filter(point -> point != '\n').count());
+        assertEquals("", written.limitedTo(4, false, false).body());
+    }
+
+    @Test
+    void sheetStripsNeverOverlapAndTheSheetEmptiesAgain() {
+        int size = 256;
+        var packer = new SheetPacker(size, size);
+        var random = new Random(7);
+        var placed = new ArrayList<SheetPacker.Spot>();
+        for (int step = 0; step < 4000; step++) {
+            if (!placed.isEmpty() && random.nextInt(5) < 2) {
+                packer.free(placed.remove(random.nextInt(placed.size())));
+                continue;
+            }
+            var spot = packer.place(1 + random.nextInt(90), 1 + random.nextInt(60));
+            if (spot == null) {
+                continue;
+            }
+            assertTrue(spot.x() >= 0 && spot.y() >= 0 && spot.x() + spot.width() <= size
+                    && spot.y() + spot.height() <= size);
+            for (var other : placed) {
+                assertTrue(spot.x() + spot.width() <= other.x() || other.x() + other.width() <= spot.x()
+                        || spot.y() + spot.height() <= other.y() || other.y() + other.height() <= spot.y());
+            }
+            placed.add(spot);
+        }
+        assertTrue(placed.size() > 5, () -> "只排下 " + placed.size());
+        placed.forEach(packer::free);
+        assertTrue(packer.isEmpty(), "全收回后应当是一整张空的");
+        assertNotNull(packer.place(size, size));
     }
 }

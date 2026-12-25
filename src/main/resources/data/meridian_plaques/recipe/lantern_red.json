@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "T": "minecraft:torch",
+    "/": "minecraft:stick",
+    "D": "minecraft:red_dye"
+  },
+  "pattern": [
+    "PDP",
+    "PTP",
+    "P/P"
+  ],
+  "result": {
+    "id": "meridian_plaques:lantern_red",
+    "count": 1
+  }
+}

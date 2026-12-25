@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "/": "minecraft:stick",
+    "W": "minecraft:blue_wool",
+    "D": "minecraft:white_dye"
+  },
+  "pattern": [
+    "///",
+    "/WD",
+    " W "
+  ],
+  "result": {
+    "id": "meridian_plaques:banner_blue",
+    "count": 1
+  }
+}

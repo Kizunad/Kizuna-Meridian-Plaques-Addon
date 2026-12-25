@@ -8,6 +8,8 @@ public final class PlaqueLayout {
     private static final float SIGNATURE_STRIP = 0.24F;
     /** 横写超过这么多字就分两行。 */
     private static final int ONE_ROW = 5;
+    private static final float COLUMN_PITCH = 1.12F;
+    private static final float WIDEST_PITCH = 1.7F;
 
     private PlaqueLayout() {
     }
@@ -68,5 +70,61 @@ public final class PlaqueLayout {
             spots.add(new Spot(characters[index], x, top + cell * (index + 0.5F), cell));
         }
         return spots;
+    }
+
+    /** 碑额：四个字从右往左两列，三个字以内一列。 */
+    public static List<Spot> grid(String text, int width, int height) {
+        int[] characters = text.codePoints().toArray();
+        if (characters.length < 4) {
+            return text(text, width, height, true, true, false);
+        }
+        float cell = Math.min(width, height) / 2F;
+        List<Spot> spots = new ArrayList<>();
+        for (int index = 0; index < characters.length; index++) {
+            spots.add(new Spot(characters[index], width * (index < 2 ? 0.75F : 0.25F),
+                    height * (index % 2 == 0 ? 0.25F : 0.75F), cell));
+        }
+        return spots;
+    }
+
+    /**
+     * 碑文：挑放得下的最大字号，一行一列从右往左；一列写不完的接到下一列。
+     * 列距比字距宽一点，看得出是竖着念。
+     */
+    public static List<Spot> body(String body, int width, int height) {
+        List<int[]> lines = body.lines().map(line -> line.codePoints().toArray()).toList();
+        int longest = lines.stream().mapToInt(line -> line.length).max().orElse(0);
+        if (longest == 0) {
+            return List.of();
+        }
+        int bestRows = longest;
+        float best = 0;
+        for (int rows = 1; rows <= longest; rows++) {
+            float cell = Math.min((float) height / rows, width / (columns(lines, rows) * COLUMN_PITCH));
+            if (cell > best) {
+                best = cell;
+                bestRows = rows;
+            }
+        }
+        int columns = columns(lines, bestRows);
+        float pitch = Math.min((float) width / columns, best * WIDEST_PITCH);
+        float left = (width + pitch * columns) / 2;
+        List<Spot> spots = new ArrayList<>();
+        int column = 0;
+        for (int[] line : lines) {
+            for (int index = 0; index < line.length; index++) {
+                if (index > 0 && index % bestRows == 0) {
+                    column++;
+                }
+                spots.add(new Spot(line[index], left - pitch * (column + 0.5F),
+                        best * (index % bestRows + 0.5F), best));
+            }
+            column++;
+        }
+        return spots;
+    }
+
+    private static int columns(List<int[]> lines, int rows) {
+        return lines.stream().mapToInt(line -> (line.length + rows - 1) / rows).sum();
     }
 }

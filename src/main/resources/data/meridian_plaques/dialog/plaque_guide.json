@@ -64,6 +64,25 @@
     {
       "type": "minecraft:item",
       "item": {
+        "id": "meridian_plaques:gate_plaque"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.gate_plaque",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.gate_plaque.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
         "id": "meridian_plaques:hanging_black"
       },
       "description": {
@@ -132,6 +151,196 @@
             },
             {
               "translate": "item.meridian_plaques.board.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:couplet_black"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.couplet_black",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.couplet_black.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:couplet_red"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.couplet_red",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.couplet_red.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:couplet_wood"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.couplet_wood",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.couplet_wood.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:stele"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.stele",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.stele.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:milestone"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.milestone",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.milestone.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:banner_white"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.banner_white",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.banner_white.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:banner_blue"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.banner_blue",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.banner_blue.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:banner_red"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.banner_red",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.banner_red.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:lantern_white"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.lantern_white",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.lantern_white.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_plaques:lantern_red"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_plaques.lantern_red",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_plaques.lantern_red.description"
             }
           ]
         }
