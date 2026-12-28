@@ -55,11 +55,17 @@ public final class PlaqueGameTest {
         test.assertBlockProperty(MAIN, LintelBlock.WIDTH, 3);
         test.assertBlockProperty(MAIN, PlaqueBlock.FACING, Direction.NORTH);
         test.setBlock(MAIN, Blocks.AIR);
-        // 左右有东西挡着：三格宽、两格宽都放不下。
+        // 左手边挡着：放两格宽的，往右手边伸；右手边也挡着就放不下。
         test.setBlock(MAIN.east(), Blocks.STONE);
+        place(test, player, "lintel_black");
+        test.assertBlockProperty(MAIN, LintelBlock.WIDTH, 2);
+        test.assertBlockProperty(MAIN, LintelBlock.SEAM, true);
+        test.setBlock(MAIN, Blocks.AIR);
+        test.setBlock(MAIN.west(), Blocks.STONE);
         place(test, player, "lintel_black");
         test.assertBlockPresent(Blocks.AIR, MAIN);
         test.setBlock(MAIN.east(), Blocks.AIR);
+        test.setBlock(MAIN.west(), Blocks.AIR);
         // 竖匾上头要空一格。
         test.setBlock(MAIN.above(), Blocks.STONE);
         place(test, player, "hanging_red");
@@ -318,6 +324,35 @@ public final class PlaqueGameTest {
         test.succeed();
     }
 
+    /** 旧档里的 2、4 格横匾：状态里没有 seam，读出来留在原处；改字、在 2、4 格之间改都不挪中线。 */
+    @GameTest
+    public void lintelsFromOlderSavesStayWhereTheyWere(GameTestHelper test) {
+        wall(test);
+        BlockState old = BlockState.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString("""
+                {"Name":"meridian_plaques:lintel_black","Properties":{"facing":"north","old":"false","part":"mid","width":"4"}}
+                """)).getOrThrow();
+        test.assertFalse(old.getValue(LintelBlock.SEAM), "旧档的横匾读成了居中的摆法");
+        LintelBlock block = (LintelBlock) old.getBlock();
+        test.assertTrue(block.faceKey(old).equals("lintel_black_4"), "旧匾的字面不对：" + block.faceKey(old));
+        ServerPlayer player = visitor(test);
+        BlockPos pos = test.absolutePos(MAIN);
+        player.snapTo(Vec3.atCenterOf(pos.north(2)));
+        hang(test, old, INN);
+        PlaqueNetworking.handle(player, new PlaqueNetworking.Write(pos, INN.withText("药铺"), 4, false));
+        test.assertBlockState(MAIN, old);
+        PlaqueNetworking.handle(player, new PlaqueNetworking.Write(pos, INN, 2, false));
+        test.assertBlockProperty(MAIN, LintelBlock.WIDTH, 2);
+        test.assertBlockProperty(MAIN, LintelBlock.SEAM, false);
+        // 先改成单数宽，再改回来，算新挂的。
+        PlaqueNetworking.handle(player, new PlaqueNetworking.Write(pos, INN, 3, false));
+        PlaqueNetworking.handle(player, new PlaqueNetworking.Write(pos, INN, 4, false));
+        test.assertBlockProperty(MAIN, LintelBlock.SEAM, true);
+        test.assertBlockProperty(MAIN.east(), LintelBlock.SEAM, true);
+        test.assertTrue(block.faceKey(test.getBlockState(MAIN)).equals("lintel_black_4_seam"), "新挂的字面不对");
+        leave(player);
+        test.succeed();
+    }
+
     /** 建筑入口：读 anchors.json 的写法，换掉占位告示牌，跟着模板转，放不下换小一号，写死。 */
     @GameTest
     public void templatesPlaceWrittenPlaques(GameTestHelper test) {
@@ -337,6 +372,24 @@ public final class PlaqueGameTest {
         test.setBlock(MAIN.east(), Blocks.STONE);
         test.assertFalse(spec.place(test.getLevel(), test.absolutePos(MAIN), Rotation.COUNTERCLOCKWISE_90), "挤着也放上了");
         test.assertBlockPresent(Blocks.AIR, MAIN);
+        // 双开门：四格宽的正好占门上四格，紧挨着的灯笼不碍事，盖到的第二块占位牌也拆掉。
+        for (int x = 1; x <= 6; x++) {
+            test.setBlock(new BlockPos(x, MAIN.getY(), MAIN.getZ()), Blocks.AIR);
+        }
+        test.setBlock(MAIN, Blocks.OAK_WALL_SIGN);
+        test.setBlock(MAIN.west(), Blocks.OAK_WALL_SIGN);
+        test.setBlock(MAIN.east(2), Blocks.STONE);
+        test.setBlock(MAIN.west(3), Blocks.STONE);
+        var doubleDoor = PlaqueTemplate.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString("""
+                {"kind":"lintel_black","size":4,"text":"青石客栈","pos":[3,3,4]}
+                """)).getOrThrow();
+        test.assertTrue(doubleDoor.place(test.getLevel(), test.absolutePos(MAIN), Rotation.NONE), "双开门上没放下");
+        test.assertBlockProperty(MAIN, LintelBlock.WIDTH, 4);
+        test.assertBlockProperty(MAIN, LintelBlock.SEAM, true);
+        test.assertBlockProperty(MAIN.west(), LintelBlock.PART, PlaquePart.RIGHT);
+        test.assertBlockPresent(Blocks.AIR, MAIN.west(2));
+        test.assertBlockPresent(Blocks.STONE, MAIN.east(2));
+        test.assertBlockPresent(Blocks.STONE, MAIN.west(3));
         test.succeed();
     }
 

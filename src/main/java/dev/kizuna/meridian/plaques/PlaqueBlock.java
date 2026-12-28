@@ -4,6 +4,8 @@ import dev.kizuna.meridian.plaques.text.TextFlow;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -181,17 +183,32 @@ public abstract class PlaqueBlock extends BaseEntityBlock {
         return level.getBlockState(pos).isFaceSturdy(level, pos, face, SupportType.CENTER);
     }
 
+    /** 主格以外要用到的地方：占住的和只是伸出去的。 */
+    final Stream<BlockPos> surroundings(BlockState state, BlockPos main) {
+        return Stream.concat(extras(state).values().stream().map(step -> step.from(main)),
+                overhang(state, main).stream());
+    }
+
     /** 这个尺寸在这里放不放得下。自己已经占着的格子不算挡。 */
     public final boolean hasRoom(LevelReader level, BlockPos main, BlockState state) {
+        return hasRoom(level, main, state, there -> false);
+    }
+
+    /** @param cleared 这些方块反正要拆掉，不算挡 */
+    final boolean hasRoom(LevelReader level, BlockPos main, BlockState state, Predicate<BlockState> cleared) {
         for (Step step : extras(state).values()) {
             BlockPos pos = step.from(main);
             if (level.isOutsideBuildHeight(pos)
-                    || !level.getBlockState(pos).canBeReplaced() && !belongsTo(level, pos, main)) {
+                    || !level.getBlockState(pos).canBeReplaced() && !cleared.test(level.getBlockState(pos))
+                    && !belongsTo(level, pos, main)) {
                 return false;
             }
         }
         for (BlockPos pos : overhang(state, main)) {
             BlockState there = level.getBlockState(pos);
+            if (cleared.test(there)) {
+                continue;
+            }
             if (!there.getCollisionShape(level, pos).isEmpty()
                     || there.getBlock() instanceof PlaqueBlock && !belongsTo(level, pos, main)) {
                 return false;

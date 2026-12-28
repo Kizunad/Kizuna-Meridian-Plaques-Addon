@@ -51,6 +51,8 @@ public final class PlaqueScenes implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext context) {
+        // 客栈、镇门换匾的样板单拍一趟：-PplaquesSample。街架在半空，样板要落在平地上，就不搭街。
+        boolean sample = Boolean.getBoolean("plaques.sample");
         try (var world = context.worldBuilder().create()) {
             world.getConnection().waitForChunksRender();
             world.getServer().runOnServer(server -> {
@@ -58,12 +60,19 @@ public final class PlaqueScenes implements FabricClientGameTest {
                 player.setGameMode(GameType.CREATIVE);
                 player.getAbilities().flying = true;
                 player.onUpdateAbilities();
-                buildStreet(server.overworld());
+                if (!sample) {
+                    buildStreet(server.overworld());
+                }
             });
             context.runOnClient(client -> {
                 client.gui.setScreen(null);
                 client.gui.hud.toggle();
             });
+            if (sample) {
+                TownSample.film(context, world);
+                Files.writeString(Path.of("..", "plaques-client-results.txt"), "success=true\n");
+                return;
+            }
             // 只改了画法、没动模型时用 -PplaquesBrief 短拍：不拍夜里。
             boolean brief = Boolean.getBoolean("plaques.brief");
             for (var time : brief ? new int[] {NOON} : new int[] {NOON, NIGHT}) {

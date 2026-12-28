@@ -1,362 +1,722 @@
 {
  "variants": {
-  "facing=north,old=false,part=mid,width=2": {
+  "facing=north,old=false,part=mid,seam=false,width=2": {
    "model": "meridian_plaques:block/lintel_red_2"
   },
-  "facing=north,old=false,part=mid,width=3": {
+  "facing=north,old=false,part=mid,seam=false,width=3": {
    "model": "meridian_plaques:block/lintel_red_3"
   },
-  "facing=north,old=false,part=mid,width=4": {
+  "facing=north,old=false,part=mid,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_mid"
   },
-  "facing=north,old=false,part=mid,width=5": {
+  "facing=north,old=false,part=mid,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_mid"
   },
-  "facing=north,old=false,part=left,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2"
+  "facing=north,old=false,part=mid,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam"
   },
-  "facing=north,old=false,part=left,width=3": {
+  "facing=north,old=false,part=mid,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3"
   },
-  "facing=north,old=false,part=left,width=4": {
+  "facing=north,old=false,part=mid,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_mid"
+  },
+  "facing=north,old=false,part=mid,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_mid"
+  },
+  "facing=north,old=false,part=left,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2"
+  },
+  "facing=north,old=false,part=left,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3"
+  },
+  "facing=north,old=false,part=left,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_left"
   },
-  "facing=north,old=false,part=left,width=5": {
+  "facing=north,old=false,part=left,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_left"
   },
-  "facing=north,old=false,part=right,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2"
+  "facing=north,old=false,part=left,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam"
   },
-  "facing=north,old=false,part=right,width=3": {
+  "facing=north,old=false,part=left,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3"
   },
-  "facing=north,old=false,part=right,width=4": {
+  "facing=north,old=false,part=left,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_left"
+  },
+  "facing=north,old=false,part=left,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_left"
+  },
+  "facing=north,old=false,part=right,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2"
+  },
+  "facing=north,old=false,part=right,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3"
+  },
+  "facing=north,old=false,part=right,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_right"
   },
-  "facing=north,old=false,part=right,width=5": {
+  "facing=north,old=false,part=right,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_right"
   },
-  "facing=north,old=true,part=mid,width=2": {
+  "facing=north,old=false,part=right,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam"
+  },
+  "facing=north,old=false,part=right,seam=true,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3"
+  },
+  "facing=north,old=false,part=right,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_right"
+  },
+  "facing=north,old=false,part=right,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_right"
+  },
+  "facing=north,old=true,part=mid,seam=false,width=2": {
    "model": "meridian_plaques:block/lintel_red_2_old"
   },
-  "facing=north,old=true,part=mid,width=3": {
+  "facing=north,old=true,part=mid,seam=false,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old"
   },
-  "facing=north,old=true,part=mid,width=4": {
+  "facing=north,old=true,part=mid,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_mid"
   },
-  "facing=north,old=true,part=mid,width=5": {
+  "facing=north,old=true,part=mid,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_mid"
   },
-  "facing=north,old=true,part=left,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2_old"
+  "facing=north,old=true,part=mid,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old"
   },
-  "facing=north,old=true,part=left,width=3": {
+  "facing=north,old=true,part=mid,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old"
   },
-  "facing=north,old=true,part=left,width=4": {
+  "facing=north,old=true,part=mid,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_mid"
+  },
+  "facing=north,old=true,part=mid,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_mid"
+  },
+  "facing=north,old=true,part=left,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_old"
+  },
+  "facing=north,old=true,part=left,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old"
+  },
+  "facing=north,old=true,part=left,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_left"
   },
-  "facing=north,old=true,part=left,width=5": {
+  "facing=north,old=true,part=left,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_left"
   },
-  "facing=north,old=true,part=right,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2_old"
+  "facing=north,old=true,part=left,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old"
   },
-  "facing=north,old=true,part=right,width=3": {
+  "facing=north,old=true,part=left,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old"
   },
-  "facing=north,old=true,part=right,width=4": {
+  "facing=north,old=true,part=left,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_left"
+  },
+  "facing=north,old=true,part=left,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_left"
+  },
+  "facing=north,old=true,part=right,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_old"
+  },
+  "facing=north,old=true,part=right,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old"
+  },
+  "facing=north,old=true,part=right,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_right"
   },
-  "facing=north,old=true,part=right,width=5": {
+  "facing=north,old=true,part=right,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_right"
   },
-  "facing=east,old=false,part=mid,width=2": {
+  "facing=north,old=true,part=right,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old"
+  },
+  "facing=north,old=true,part=right,seam=true,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old"
+  },
+  "facing=north,old=true,part=right,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_right"
+  },
+  "facing=north,old=true,part=right,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_right"
+  },
+  "facing=east,old=false,part=mid,seam=false,width=2": {
    "model": "meridian_plaques:block/lintel_red_2",
    "y": 90
   },
-  "facing=east,old=false,part=mid,width=3": {
+  "facing=east,old=false,part=mid,seam=false,width=3": {
    "model": "meridian_plaques:block/lintel_red_3",
    "y": 90
   },
-  "facing=east,old=false,part=mid,width=4": {
+  "facing=east,old=false,part=mid,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_mid",
    "y": 90
   },
-  "facing=east,old=false,part=mid,width=5": {
+  "facing=east,old=false,part=mid,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_mid",
    "y": 90
   },
-  "facing=east,old=false,part=left,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2",
+  "facing=east,old=false,part=mid,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam",
    "y": 90
   },
-  "facing=east,old=false,part=left,width=3": {
+  "facing=east,old=false,part=mid,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3",
    "y": 90
   },
-  "facing=east,old=false,part=left,width=4": {
+  "facing=east,old=false,part=mid,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_mid",
+   "y": 90
+  },
+  "facing=east,old=false,part=mid,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_mid",
+   "y": 90
+  },
+  "facing=east,old=false,part=left,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2",
+   "y": 90
+  },
+  "facing=east,old=false,part=left,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3",
+   "y": 90
+  },
+  "facing=east,old=false,part=left,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_left",
    "y": 90
   },
-  "facing=east,old=false,part=left,width=5": {
+  "facing=east,old=false,part=left,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_left",
    "y": 90
   },
-  "facing=east,old=false,part=right,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2",
+  "facing=east,old=false,part=left,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam",
    "y": 90
   },
-  "facing=east,old=false,part=right,width=3": {
+  "facing=east,old=false,part=left,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3",
    "y": 90
   },
-  "facing=east,old=false,part=right,width=4": {
+  "facing=east,old=false,part=left,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_left",
+   "y": 90
+  },
+  "facing=east,old=false,part=left,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_left",
+   "y": 90
+  },
+  "facing=east,old=false,part=right,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2",
+   "y": 90
+  },
+  "facing=east,old=false,part=right,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3",
+   "y": 90
+  },
+  "facing=east,old=false,part=right,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_right",
    "y": 90
   },
-  "facing=east,old=false,part=right,width=5": {
+  "facing=east,old=false,part=right,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_right",
    "y": 90
   },
-  "facing=east,old=true,part=mid,width=2": {
+  "facing=east,old=false,part=right,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam",
+   "y": 90
+  },
+  "facing=east,old=false,part=right,seam=true,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3",
+   "y": 90
+  },
+  "facing=east,old=false,part=right,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_right",
+   "y": 90
+  },
+  "facing=east,old=false,part=right,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_right",
+   "y": 90
+  },
+  "facing=east,old=true,part=mid,seam=false,width=2": {
    "model": "meridian_plaques:block/lintel_red_2_old",
    "y": 90
   },
-  "facing=east,old=true,part=mid,width=3": {
+  "facing=east,old=true,part=mid,seam=false,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old",
    "y": 90
   },
-  "facing=east,old=true,part=mid,width=4": {
+  "facing=east,old=true,part=mid,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_mid",
    "y": 90
   },
-  "facing=east,old=true,part=mid,width=5": {
+  "facing=east,old=true,part=mid,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_mid",
    "y": 90
   },
-  "facing=east,old=true,part=left,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2_old",
+  "facing=east,old=true,part=mid,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old",
    "y": 90
   },
-  "facing=east,old=true,part=left,width=3": {
+  "facing=east,old=true,part=mid,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old",
    "y": 90
   },
-  "facing=east,old=true,part=left,width=4": {
+  "facing=east,old=true,part=mid,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_mid",
+   "y": 90
+  },
+  "facing=east,old=true,part=mid,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_mid",
+   "y": 90
+  },
+  "facing=east,old=true,part=left,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_old",
+   "y": 90
+  },
+  "facing=east,old=true,part=left,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old",
+   "y": 90
+  },
+  "facing=east,old=true,part=left,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_left",
    "y": 90
   },
-  "facing=east,old=true,part=left,width=5": {
+  "facing=east,old=true,part=left,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_left",
    "y": 90
   },
-  "facing=east,old=true,part=right,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2_old",
+  "facing=east,old=true,part=left,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old",
    "y": 90
   },
-  "facing=east,old=true,part=right,width=3": {
+  "facing=east,old=true,part=left,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old",
    "y": 90
   },
-  "facing=east,old=true,part=right,width=4": {
+  "facing=east,old=true,part=left,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_left",
+   "y": 90
+  },
+  "facing=east,old=true,part=left,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_left",
+   "y": 90
+  },
+  "facing=east,old=true,part=right,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_old",
+   "y": 90
+  },
+  "facing=east,old=true,part=right,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old",
+   "y": 90
+  },
+  "facing=east,old=true,part=right,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_right",
    "y": 90
   },
-  "facing=east,old=true,part=right,width=5": {
+  "facing=east,old=true,part=right,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_right",
    "y": 90
   },
-  "facing=south,old=false,part=mid,width=2": {
+  "facing=east,old=true,part=right,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old",
+   "y": 90
+  },
+  "facing=east,old=true,part=right,seam=true,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old",
+   "y": 90
+  },
+  "facing=east,old=true,part=right,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_right",
+   "y": 90
+  },
+  "facing=east,old=true,part=right,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_right",
+   "y": 90
+  },
+  "facing=south,old=false,part=mid,seam=false,width=2": {
    "model": "meridian_plaques:block/lintel_red_2",
    "y": 180
   },
-  "facing=south,old=false,part=mid,width=3": {
+  "facing=south,old=false,part=mid,seam=false,width=3": {
    "model": "meridian_plaques:block/lintel_red_3",
    "y": 180
   },
-  "facing=south,old=false,part=mid,width=4": {
+  "facing=south,old=false,part=mid,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_mid",
    "y": 180
   },
-  "facing=south,old=false,part=mid,width=5": {
+  "facing=south,old=false,part=mid,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_mid",
    "y": 180
   },
-  "facing=south,old=false,part=left,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2",
+  "facing=south,old=false,part=mid,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam",
    "y": 180
   },
-  "facing=south,old=false,part=left,width=3": {
+  "facing=south,old=false,part=mid,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3",
    "y": 180
   },
-  "facing=south,old=false,part=left,width=4": {
+  "facing=south,old=false,part=mid,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_mid",
+   "y": 180
+  },
+  "facing=south,old=false,part=mid,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_mid",
+   "y": 180
+  },
+  "facing=south,old=false,part=left,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2",
+   "y": 180
+  },
+  "facing=south,old=false,part=left,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3",
+   "y": 180
+  },
+  "facing=south,old=false,part=left,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_left",
    "y": 180
   },
-  "facing=south,old=false,part=left,width=5": {
+  "facing=south,old=false,part=left,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_left",
    "y": 180
   },
-  "facing=south,old=false,part=right,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2",
+  "facing=south,old=false,part=left,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam",
    "y": 180
   },
-  "facing=south,old=false,part=right,width=3": {
+  "facing=south,old=false,part=left,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3",
    "y": 180
   },
-  "facing=south,old=false,part=right,width=4": {
+  "facing=south,old=false,part=left,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_left",
+   "y": 180
+  },
+  "facing=south,old=false,part=left,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_left",
+   "y": 180
+  },
+  "facing=south,old=false,part=right,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2",
+   "y": 180
+  },
+  "facing=south,old=false,part=right,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3",
+   "y": 180
+  },
+  "facing=south,old=false,part=right,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_right",
    "y": 180
   },
-  "facing=south,old=false,part=right,width=5": {
+  "facing=south,old=false,part=right,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_right",
    "y": 180
   },
-  "facing=south,old=true,part=mid,width=2": {
+  "facing=south,old=false,part=right,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam",
+   "y": 180
+  },
+  "facing=south,old=false,part=right,seam=true,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3",
+   "y": 180
+  },
+  "facing=south,old=false,part=right,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_right",
+   "y": 180
+  },
+  "facing=south,old=false,part=right,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_right",
+   "y": 180
+  },
+  "facing=south,old=true,part=mid,seam=false,width=2": {
    "model": "meridian_plaques:block/lintel_red_2_old",
    "y": 180
   },
-  "facing=south,old=true,part=mid,width=3": {
+  "facing=south,old=true,part=mid,seam=false,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old",
    "y": 180
   },
-  "facing=south,old=true,part=mid,width=4": {
+  "facing=south,old=true,part=mid,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_mid",
    "y": 180
   },
-  "facing=south,old=true,part=mid,width=5": {
+  "facing=south,old=true,part=mid,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_mid",
    "y": 180
   },
-  "facing=south,old=true,part=left,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2_old",
+  "facing=south,old=true,part=mid,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old",
    "y": 180
   },
-  "facing=south,old=true,part=left,width=3": {
+  "facing=south,old=true,part=mid,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old",
    "y": 180
   },
-  "facing=south,old=true,part=left,width=4": {
+  "facing=south,old=true,part=mid,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_mid",
+   "y": 180
+  },
+  "facing=south,old=true,part=mid,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_mid",
+   "y": 180
+  },
+  "facing=south,old=true,part=left,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_old",
+   "y": 180
+  },
+  "facing=south,old=true,part=left,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old",
+   "y": 180
+  },
+  "facing=south,old=true,part=left,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_left",
    "y": 180
   },
-  "facing=south,old=true,part=left,width=5": {
+  "facing=south,old=true,part=left,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_left",
    "y": 180
   },
-  "facing=south,old=true,part=right,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2_old",
+  "facing=south,old=true,part=left,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old",
    "y": 180
   },
-  "facing=south,old=true,part=right,width=3": {
+  "facing=south,old=true,part=left,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old",
    "y": 180
   },
-  "facing=south,old=true,part=right,width=4": {
+  "facing=south,old=true,part=left,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_left",
+   "y": 180
+  },
+  "facing=south,old=true,part=left,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_left",
+   "y": 180
+  },
+  "facing=south,old=true,part=right,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_old",
+   "y": 180
+  },
+  "facing=south,old=true,part=right,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old",
+   "y": 180
+  },
+  "facing=south,old=true,part=right,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_right",
    "y": 180
   },
-  "facing=south,old=true,part=right,width=5": {
+  "facing=south,old=true,part=right,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_right",
    "y": 180
   },
-  "facing=west,old=false,part=mid,width=2": {
+  "facing=south,old=true,part=right,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old",
+   "y": 180
+  },
+  "facing=south,old=true,part=right,seam=true,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old",
+   "y": 180
+  },
+  "facing=south,old=true,part=right,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_right",
+   "y": 180
+  },
+  "facing=south,old=true,part=right,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_right",
+   "y": 180
+  },
+  "facing=west,old=false,part=mid,seam=false,width=2": {
    "model": "meridian_plaques:block/lintel_red_2",
    "y": 270
   },
-  "facing=west,old=false,part=mid,width=3": {
+  "facing=west,old=false,part=mid,seam=false,width=3": {
    "model": "meridian_plaques:block/lintel_red_3",
    "y": 270
   },
-  "facing=west,old=false,part=mid,width=4": {
+  "facing=west,old=false,part=mid,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_mid",
    "y": 270
   },
-  "facing=west,old=false,part=mid,width=5": {
+  "facing=west,old=false,part=mid,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_mid",
    "y": 270
   },
-  "facing=west,old=false,part=left,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2",
+  "facing=west,old=false,part=mid,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam",
    "y": 270
   },
-  "facing=west,old=false,part=left,width=3": {
+  "facing=west,old=false,part=mid,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3",
    "y": 270
   },
-  "facing=west,old=false,part=left,width=4": {
+  "facing=west,old=false,part=mid,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_mid",
+   "y": 270
+  },
+  "facing=west,old=false,part=mid,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_mid",
+   "y": 270
+  },
+  "facing=west,old=false,part=left,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2",
+   "y": 270
+  },
+  "facing=west,old=false,part=left,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3",
+   "y": 270
+  },
+  "facing=west,old=false,part=left,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_left",
    "y": 270
   },
-  "facing=west,old=false,part=left,width=5": {
+  "facing=west,old=false,part=left,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_left",
    "y": 270
   },
-  "facing=west,old=false,part=right,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2",
+  "facing=west,old=false,part=left,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam",
    "y": 270
   },
-  "facing=west,old=false,part=right,width=3": {
+  "facing=west,old=false,part=left,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3",
    "y": 270
   },
-  "facing=west,old=false,part=right,width=4": {
+  "facing=west,old=false,part=left,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_left",
+   "y": 270
+  },
+  "facing=west,old=false,part=left,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_left",
+   "y": 270
+  },
+  "facing=west,old=false,part=right,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2",
+   "y": 270
+  },
+  "facing=west,old=false,part=right,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3",
+   "y": 270
+  },
+  "facing=west,old=false,part=right,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_right",
    "y": 270
   },
-  "facing=west,old=false,part=right,width=5": {
+  "facing=west,old=false,part=right,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_right",
    "y": 270
   },
-  "facing=west,old=true,part=mid,width=2": {
+  "facing=west,old=false,part=right,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam",
+   "y": 270
+  },
+  "facing=west,old=false,part=right,seam=true,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3",
+   "y": 270
+  },
+  "facing=west,old=false,part=right,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_right",
+   "y": 270
+  },
+  "facing=west,old=false,part=right,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_right",
+   "y": 270
+  },
+  "facing=west,old=true,part=mid,seam=false,width=2": {
    "model": "meridian_plaques:block/lintel_red_2_old",
    "y": 270
   },
-  "facing=west,old=true,part=mid,width=3": {
+  "facing=west,old=true,part=mid,seam=false,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old",
    "y": 270
   },
-  "facing=west,old=true,part=mid,width=4": {
+  "facing=west,old=true,part=mid,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_mid",
    "y": 270
   },
-  "facing=west,old=true,part=mid,width=5": {
+  "facing=west,old=true,part=mid,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_mid",
    "y": 270
   },
-  "facing=west,old=true,part=left,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2_old",
+  "facing=west,old=true,part=mid,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old",
    "y": 270
   },
-  "facing=west,old=true,part=left,width=3": {
+  "facing=west,old=true,part=mid,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old",
    "y": 270
   },
-  "facing=west,old=true,part=left,width=4": {
+  "facing=west,old=true,part=mid,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_mid",
+   "y": 270
+  },
+  "facing=west,old=true,part=mid,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_mid",
+   "y": 270
+  },
+  "facing=west,old=true,part=left,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_old",
+   "y": 270
+  },
+  "facing=west,old=true,part=left,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old",
+   "y": 270
+  },
+  "facing=west,old=true,part=left,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_left",
    "y": 270
   },
-  "facing=west,old=true,part=left,width=5": {
+  "facing=west,old=true,part=left,seam=false,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_left",
    "y": 270
   },
-  "facing=west,old=true,part=right,width=2": {
-   "model": "meridian_plaques:block/lintel_red_2_old",
+  "facing=west,old=true,part=left,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old",
    "y": 270
   },
-  "facing=west,old=true,part=right,width=3": {
+  "facing=west,old=true,part=left,seam=true,width=3": {
    "model": "meridian_plaques:block/lintel_red_3_old",
    "y": 270
   },
-  "facing=west,old=true,part=right,width=4": {
+  "facing=west,old=true,part=left,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_left",
+   "y": 270
+  },
+  "facing=west,old=true,part=left,seam=true,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_left",
+   "y": 270
+  },
+  "facing=west,old=true,part=right,seam=false,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_old",
+   "y": 270
+  },
+  "facing=west,old=true,part=right,seam=false,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old",
+   "y": 270
+  },
+  "facing=west,old=true,part=right,seam=false,width=4": {
    "model": "meridian_plaques:block/lintel_red_4_old_right",
    "y": 270
   },
-  "facing=west,old=true,part=right,width=5": {
+  "facing=west,old=true,part=right,seam=false,width=5": {
+   "model": "meridian_plaques:block/lintel_red_5_old_right",
+   "y": 270
+  },
+  "facing=west,old=true,part=right,seam=true,width=2": {
+   "model": "meridian_plaques:block/lintel_red_2_seam_old",
+   "y": 270
+  },
+  "facing=west,old=true,part=right,seam=true,width=3": {
+   "model": "meridian_plaques:block/lintel_red_3_old",
+   "y": 270
+  },
+  "facing=west,old=true,part=right,seam=true,width=4": {
+   "model": "meridian_plaques:block/lintel_red_4_seam_old_right",
+   "y": 270
+  },
+  "facing=west,old=true,part=right,seam=true,width=5": {
    "model": "meridian_plaques:block/lintel_red_5_old_right",
    "y": 270
   }

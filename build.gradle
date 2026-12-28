@@ -90,6 +90,7 @@ loom {
             vmArg '-Dfabric.client.gametest'
             vmArg '-Dfabric.client.gametest.modid=meridian_plaques_clienttest'
             vmArg "-Dplaques.brief=${providers.gradleProperty('plaquesBrief').isPresent()}"
+            vmArg "-Dplaques.sample=${providers.gradleProperty('plaquesSample').isPresent()}"
             programArgs '--width', '1280', '--height', '720'
         }
     }
@@ -101,6 +102,7 @@ tasks.named('runClientGametest') {
         directory.mkdirs()
         // 上一趟的结果文件留着会被当成这一趟过了。
         new File(directory.parentFile, 'plaques-client-results.txt').delete()
+        new File(directory.parentFile, 'plaques-sample').deleteDir()
         new File(directory, 'options.txt').text = 'onboardAccessibility:false\nlang:zh_cn\n'
     }
 }

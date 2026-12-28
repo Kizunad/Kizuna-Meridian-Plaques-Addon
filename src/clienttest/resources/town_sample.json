@@ -1,0 +1,22 @@
+{
+  "inn_a": [
+    {"kind": "lintel_black", "size": 4, "text": "青石客栈", "font": "kai", "color": "gold", "pos": [20, 4, 0], "facing": "north"},
+    {"kind": "couplet_black", "size": 3, "text": "千里风尘停驻马", "font": "kai", "color": "gold", "pos": [17, 1, 0], "facing": "north"},
+    {"kind": "couplet_black", "size": 3, "text": "一壶浊酒暖行人", "font": "kai", "color": "gold", "pos": [22, 1, 0], "facing": "north"},
+    {"kind": "lantern_red", "text": "客栈", "pos": [17, 4, 0], "facing": "north"},
+    {"kind": "lantern_red", "text": "客栈", "pos": [22, 4, 0], "facing": "north"},
+    {"kind": "banner_blue", "text": "酒", "color": "white", "pos": [13, 8, 4], "facing": "north"},
+    {"kind": "banner_blue", "text": "酒", "color": "white", "pos": [13, 8, 6], "facing": "south"}
+  ],
+  "inn_b": [
+    {"kind": "lintel_black", "size": 4, "text": "南门客栈", "font": "kai", "color": "gold", "pos": [16, 4, 0], "facing": "north"},
+    {"kind": "couplet_black", "size": 3, "text": "日落南门灯未灭", "font": "kai", "color": "gold", "pos": [13, 1, 0], "facing": "north"},
+    {"kind": "couplet_black", "size": 3, "text": "客来北道酒犹温", "font": "kai", "color": "gold", "pos": [18, 1, 0], "facing": "north"},
+    {"kind": "lantern_red", "text": "客栈", "pos": [13, 4, 0], "facing": "north"},
+    {"kind": "lantern_red", "text": "客栈", "pos": [18, 4, 0], "facing": "north"}
+  ],
+  "archway": [
+    {"kind": "gate_plaque", "size": 3, "text": "青石镇", "font": "kai", "color": "gold", "pos": [7, 7, 1], "facing": "north"},
+    {"kind": "gate_plaque", "size": 3, "text": "青石镇", "font": "kai", "color": "gold", "pos": [7, 7, 3], "facing": "south"}
+  ]
+}
